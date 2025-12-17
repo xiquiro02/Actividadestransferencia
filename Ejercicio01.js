@@ -26,16 +26,29 @@ const usuarios = [
   { turno: 5, nombre: "Andrea", tiempoAtencion: 1500 }, 
 ];
 
-function atenderUsuario(usuarios){
+function atenderUsuario(usuario){
   return new Promise((resolve, reject) => {
-    for (let i = 0; i < usuarios.length; i++) 
-    {
-      for (let usuario of usuarios[i])
-      {
-        console.log(`Iniciando atención del usurio:  ${[i][usuario.nombre]}`);
-      }
-    }
-    });
+    console.log("Iniciando atención..");
+    const {turno, nombre, tiempoAtencion} = usuario;
+    console.log(`Turno: ${turno} - ${nombre}`);
+    
+    setTimeout(() => {
+      console.log(`Tiempo de atención finalizado: ${tiempoAtencion} ms`);
+      resolve(tiempoAtencion);
+    }, tiempoAtencion);
+    
+  });
 }
 
-atenderUsuario(usuarios);
+async function procesarUsuarios(usuarios) {
+  let tiempoTotal = 0;
+
+  for (const usuario of usuarios) {
+    const tiempo = await atenderUsuario(usuario);
+    tiempoTotal += tiempo;
+  }
+
+  console.log(`\n Tiempo total: ${tiempoTotal} ms`);
+}
+
+procesarUsuarios(usuarios);
